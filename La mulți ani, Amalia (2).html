@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La mulți ani, Amalia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAE0E4;--p1:#F7CAD0;--p2:#F9BEC7;--p3:#FBB1BD;--p4:#FF99AC;--p5:#FF85A1;--p6:#FF7096;--p7:#FF5C8A;--p8:#FF477E;--p9:#FF0A54;--ink:#6b2a3d;--ivory:#FFFBF4;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#FAE0E4;--ink:#6b2a3d;color-scheme:light}}
+:root[data-theme="dark"]{--bg:#FAE0E4;--ink:#6b2a3d;color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Montserrat",system-ui,sans-serif;overflow-x:hidden}
+.track{height:2000vh;position:relative}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.corner{position:absolute;width:clamp(150px,36vw,400px);aspect-ratio:1;pointer-events:none;will-change:transform,opacity}
+.corner svg{width:100%;height:100%;display:block;will-change:transform}
+.c-tl{top:0;left:0}.c-tr{top:0;right:0}.c-bl{bottom:0;left:0}.c-br{bottom:0;right:0}
+.layer{position:absolute;inset:0;pointer-events:none}
+.card{position:absolute;left:50%;top:50%;width:min(86vw,460px);padding:22px 26px 18px;background:rgba(255,251,244,.62);border:1px solid var(--p2);border-radius:3px;box-shadow:0 14px 40px -18px var(--p5);will-change:transform,opacity}
+.card p{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(1.05rem,4.2vw,1.45rem);line-height:1.35}
+.card .sig{display:block;margin-top:12px;font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--p8);text-align:right}
+.frame{position:absolute;left:50%;top:50%;width:min(44vw,250px);padding:10px 10px 38px;background:var(--ivory);box-shadow:0 18px 38px -14px var(--p1),0 6px 14px -6px var(--p5);will-change:transform,opacity}
+@media (min-width:701px){.frame{width:min(22vw,270px)}}
+.photo{position:relative;aspect-ratio:4/5;overflow:hidden;background:linear-gradient(160deg,var(--p1),var(--bg) 60%,var(--p2));display:grid;place-items:center}
+.photo svg{width:34%;opacity:.6}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame figcaption{margin-top:9px;text-align:center;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(.8rem,3vw,1rem);line-height:1.2}
+.final{position:absolute;left:50%;top:50%;width:min(92vw,900px);text-align:center;will-change:transform,opacity}
+.final .l1{font-size:clamp(.7rem,2.6vw,.95rem);letter-spacing:.42em;text-transform:uppercase;color:var(--p8);margin-bottom:10px}
+.final h1{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;font-size:clamp(3.2rem,15vw,8.5rem);line-height:.95;color:var(--p9);letter-spacing:-.01em}
+.final .l2{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(1.1rem,4.4vw,1.7rem);margin-top:18px;color:var(--ink)}
+.hint{position:absolute;left:50%;bottom:calc(26px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);text-align:center;font-size:.62rem;letter-spacing:.4em;text-transform:uppercase;color:var(--p5)}
+.hint i{display:block;width:1px;height:42px;margin:10px auto 0;background:linear-gradient(var(--p5),transparent);transform-origin:top;animation:ln 2.2s ease-in-out infinite}
+@keyframes ln{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.petal,.spark,.balloon{position:absolute;top:0;left:0;pointer-events:none;will-change:transform}.petal svg,.spark svg,.balloon svg{width:100%;display:block}
+.spark{width:clamp(10px,2.6vw,22px)}
+.intro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;pointer-events:none;text-align:center}
+.intro span{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--p8)}
+.intro .a{font-size:clamp(2.4rem,11vw,5.5rem);line-height:1}.intro .b{font-size:clamp(1.6rem,7vw,3.4rem);color:var(--ink)}
+.intro .c{font-size:clamp(1.2rem,4.6vw,1.8rem);color:var(--p6);margin-top:8px}
+.intro i{display:block;width:min(40vw,220px);height:1px;background:var(--p5);margin:10px 0}
+.marquee{position:absolute;left:0;top:50%;white-space:nowrap;pointer-events:none;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;font-size:clamp(2.2rem,8vw,5.5rem);color:var(--p7);opacity:.95;will-change:transform}
+.mandala{position:absolute;left:50%;top:50%;width:min(130vw,950px);aspect-ratio:1;pointer-events:none;opacity:0}.mandala svg{width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){
+.hint i{animation:none}.track{height:auto}.stage{position:relative;height:auto;overflow:visible;padding:140px 0 120px;display:flex;flex-direction:column;align-items:center;gap:28px}
+.layer{position:static;display:flex;flex-direction:column;align-items:center;gap:22px}
+.card,.frame,.final{position:static;transform:none}.frame{margin:10px 0}.corner{position:fixed}.hint,.mandala,.garden,.marquee{display:none}.intro{position:static;padding:10px}.final{margin-top:40px;width:92vw}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<g id="fl">
+ <g fill="#F9BEC7" opacity=".55"><ellipse cx="0" cy="-34" rx="22" ry="38"/><ellipse cx="0" cy="-34" rx="22" ry="38" transform="rotate(60)"/><ellipse cx="0" cy="-34" rx="22" ry="38" transform="rotate(120)"/><ellipse cx="0" cy="-34" rx="22" ry="38" transform="rotate(180)"/><ellipse cx="0" cy="-34" rx="22" ry="38" transform="rotate(240)"/><ellipse cx="0" cy="-34" rx="22" ry="38" transform="rotate(300)"/></g>
+ <g fill="#FF99AC" opacity=".5"><ellipse cx="0" cy="-24" rx="14" ry="26" transform="rotate(30)"/><ellipse cx="0" cy="-24" rx="14" ry="26" transform="rotate(90)"/><ellipse cx="0" cy="-24" rx="14" ry="26" transform="rotate(150)"/><ellipse cx="0" cy="-24" rx="14" ry="26" transform="rotate(210)"/><ellipse cx="0" cy="-24" rx="14" ry="26" transform="rotate(270)"/><ellipse cx="0" cy="-24" rx="14" ry="26" transform="rotate(330)"/></g>
+ <circle r="9" fill="#FF5C8A" opacity=".75"/><circle r="4" fill="#FF0A54" opacity=".6"/>
+</g>
+<g id="wc">
+ <ellipse cx="150" cy="40" rx="46" ry="14" fill="#F7CAD0" opacity=".7" transform="rotate(20 150 40)"/>
+ <ellipse cx="38" cy="150" rx="46" ry="14" fill="#F9BEC7" opacity=".7" transform="rotate(70 38 150)"/>
+ <use href="#fl" transform="translate(58 58) scale(1.55)"/>
+ <use href="#fl" transform="translate(150 40) scale(.8) rotate(20)"/>
+ <use href="#fl" transform="translate(36 158) scale(.75) rotate(-15)"/>
+ <use href="#fl" transform="translate(120 120) scale(.5) rotate(40)"/>
+ <circle cx="196" cy="86" r="5" fill="#FBB1BD" opacity=".8"/><circle cx="84" cy="204" r="4" fill="#FF99AC" opacity=".8"/>
+</g>
+<g id="lf"><path d="M0 0C10-13 28-13 38 0C28 13 10 13 0 0Z"/></g>
+<g id="bt" fill="none" stroke="#FF7096" stroke-width="1.4" stroke-linecap="round">
+ <path d="M0 24C70 36 130 90 160 250"/>
+ <path d="M24 0C40 70 100 120 250 150"/>
+ <path d="M70 52C100 40 140 40 170 60"/>
+ <use href="#lf" transform="translate(52 44) rotate(30)"/><use href="#lf" transform="translate(98 78) rotate(50) scale(.9)"/>
+ <use href="#lf" transform="translate(128 130) rotate(72)"/><use href="#lf" transform="translate(150 190) rotate(84) scale(.8)"/>
+ <use href="#lf" transform="translate(70 80) rotate(-10) scale(.8)"/><use href="#lf" transform="translate(112 118) rotate(10) scale(.9)"/>
+ <use href="#lf" transform="translate(170 140) rotate(8) scale(.9)"/><use href="#lf" transform="translate(212 148) rotate(-6) scale(.7)"/>
+ <circle cx="174" cy="60" r="6" stroke="#FF477E"/><circle cx="174" cy="60" r="2" fill="#FF477E"/>
+ <circle cx="160" cy="252" r="5" stroke="#FF477E"/><circle cx="252" cy="150" r="5" stroke="#FF477E"/>
+</g>
+</defs>
+</svg>
+
+<div class="track" id="track">
+<div class="stage">
+
+ <!-- Colturi: acuarela (stanga-sus, dreapta-jos) si linie fina (dreapta-sus, stanga-jos) -->
+ <div class="corner c-tl" data-dx="-1" data-dy="-1"><svg viewBox="0 0 300 300" aria-hidden="true"><use href="#wc"/></svg></div>
+ <div class="corner c-tr" data-dx="1" data-dy="-1"><svg viewBox="0 0 300 300" aria-hidden="true"><use href="#bt" transform="translate(300 0) scale(-1 1)"/></svg></div>
+ <div class="corner c-bl" data-dx="-1" data-dy="1"><svg viewBox="0 0 300 300" aria-hidden="true"><use href="#bt" transform="translate(0 300) scale(1 -1)"/></svg></div>
+ <div class="corner c-br" data-dx="1" data-dy="1"><svg viewBox="0 0 300 300" aria-hidden="true"><use href="#wc" transform="translate(300 300) scale(-1 -1)"/></svg></div>
+
+ <!-- Intro, gradina, baloane -->
+ <div class="intro"><span class="a">Astăzi</span><i></i><span class="b">este ziua ta</span><span class="c">sper :)</span></div>
+ <div class="marquee" aria-hidden="true">La mulți ani! Să ai parte doar de bucurii, sănătate și vise împlinite. Te iubim &lt;3</div>
+
+ <!-- Urari: editeaza textele si semnaturile aici -->
+ <div class="layer wishes">
+  <article class="card" data-i="0"><p>La mulți ani, Amalia. Să ai o zi senină, cu oameni dragi alături și momente care să te facă să zâmbești din tot sufletul.</p></article>
+  <article class="card" data-i="1"><p>Îți doresc o zi de naștere liniștită și frumoasă, exact așa cum ești tu, și un an plin de lucruri bune.</p></article>
+  <article class="card" data-i="2"><p>Să îți fie ziua asta plină de bucurii simple, conversații faine și clipe pe care să le ții minte cu drag.</p></article>
+ </div>
+
+ <!-- Rame foto: inlocuieste poza1.jpg, poza2.jpg, poza3.jpg (atributul src) -->
+ <div class="layer photos">
+  <figure class="frame"><div class="photo"><svg viewBox="0 0 24 24" fill="none" stroke="#FF85A1" stroke-width="1"><rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="9" cy="11" r="2"/><path d="M3 17l5-4 4 3 3-2 6 4"/></svg>
+   <!-- INLOCUIESTE src cu poza ta --><img src="poza1.jpg" alt="Amalia, poza 1" onerror="this.remove()"></div></figure>
+  <figure class="frame"><div class="photo"><svg viewBox="0 0 24 24" fill="none" stroke="#FF85A1" stroke-width="1"><rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="9" cy="11" r="2"/><path d="M3 17l5-4 4 3 3-2 6 4"/></svg>
+   <!-- INLOCUIESTE src cu poza ta --><img src="poza2.jpg" alt="Amalia, poza 2" onerror="this.remove()"></div></figure>
+  <figure class="frame"><div class="photo"><svg viewBox="0 0 24 24" fill="none" stroke="#FF85A1" stroke-width="1"><rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="9" cy="11" r="2"/><path d="M3 17l5-4 4 3 3-2 6 4"/></svg>
+   <!-- INLOCUIESTE src cu poza ta --><img src="poza3.jpg" alt="Amalia, poza 3" onerror="this.remove()"></div></figure>
+ </div>
+
+ <div class="mandala"><svg viewBox="-100 -100 200 200" aria-hidden="true"><use href="#fl" transform="scale(1.35)"/><use href="#fl" transform="rotate(30) scale(1)"/><use href="#fl" transform="rotate(15) scale(.6)"/></svg></div>
+ <div class="final"><div class="l1">La mulți ani</div><h1>Amalia!</h1><span class="l2">Te iubim mult!!</span></div>
+
+ <div class="hint">Derulează<i></i></div>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (!window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+  var mm = gsap.matchMedia();
+  mm.add({
+    mobile: "(max-width: 700px) and (prefers-reduced-motion: no-preference)",
+    desktop: "(min-width: 701px) and (prefers-reduced-motion: no-preference)"
+  }, function (ctx) { build(ctx.conditions.mobile); });
+
+  function build(m) {
+    var W = innerWidth, H = innerHeight, T = 30, st = document.querySelector(".stage");
+    var vw = function (n) { return W * n / 100; }, vh = function (n) { return H * n / 100; };
+    var R = Math.random, cols = ["#F7CAD0","#F9BEC7","#FBB1BD","#FF99AC","#FF85A1","#FF7096"];
+    var cards = gsap.utils.toArray(".card"), frames = gsap.utils.toArray(".frame");
+    var cardX = m ? [-4, 4, -4] : [-22, 22, -22], cardY = m ? [-25, 0, 25] : [-24, 0, 24];
+    var fr = m
+      ? [{x:-18,y:-25,r:-6,fx:-30,fs:.42},{x:12,y:0,r:4,fx:0,fs:.42},{x:-10,y:26,r:-3,fx:30,fs:.42}]
+      : [{x:-27,y:4,r:-5,fx:-17,fs:.55},{x:0,y:-4,r:2,fx:0,fs:.55},{x:27,y:4,r:5,fx:17,fs:.55}];
+    var finalY = m ? -10 : -12, framesFinalY = m ? 35 : 31;
+
+    st.querySelectorAll(".petal,.spark,.balloon,.shower").forEach(function (e) { e.remove(); });
+    var petals = [], sparks = [], balloons = [], shower = [], layer = st.querySelector(".layer");
+    for (var i = 0; i < (m ? 12 : 18); i++) {
+      var p = document.createElement("span"); p.className = "petal"; p.style.width = (14 + R() * 18) + "px";
+      p.innerHTML = '<svg viewBox="0 0 20 30"><path d="M10 0C20 10 20 24 10 30C0 24 0 10 10 0Z" fill="' + cols[i % 6] + '" opacity=".75"/></svg>';
+      st.insertBefore(p, layer); petals.push(p);
+    }
+    for (var f = 0; f < (m ? 22 : 34); f++) {
+      var w = document.createElement("span"); w.className = "petal shower";
+      if (f % 3 === 0) {
+        w.style.width = (m ? 34 : 48) + R() * 20 + "px";
+        w.innerHTML = '<svg viewBox="-50 -50 100 100"><use href="#fl" transform="scale(.7)"/></svg>';
+      } else {
+        w.style.width = (12 + R() * 16) + "px";
+        w.innerHTML = '<svg viewBox="0 0 20 30"><path d="M10 0C20 10 20 24 10 30C0 24 0 10 10 0Z" fill="' + cols[f % 6] + '" opacity=".8"/></svg>';
+      }
+      st.insertBefore(w, layer); shower.push(w);
+    }
+    for (var b = 0; b < 7; b++) {
+      var e = document.createElement("span"); e.className = "balloon"; e.style.width = (m ? 54 : 78) + "px";
+      var c = cols[1 + b % 5];
+      e.innerHTML = '<svg viewBox="0 0 40 100"><path d="M20 40C18 62 24 76 20 100" fill="none" stroke="#FF85A1" stroke-width="1"/><ellipse cx="20" cy="20" rx="16" ry="20" fill="' + c + '" opacity=".9"/><ellipse cx="14" cy="13" rx="4" ry="7" fill="#FFFBF4" opacity=".5"/><path d="M20 39l-4 6h8z" fill="' + c + '"/></svg>';
+      st.insertBefore(e, layer); balloons.push(e);
+    }
+    for (var j = 0; j < (m ? 12 : 16); j++) {
+      var q = document.createElement("span"); q.className = "spark";
+      q.innerHTML = '<svg viewBox="0 0 20 20"><path d="M10 0L12 8L20 10L12 12L10 20L8 12L0 10L8 8Z" fill="' + cols[3 + j % 3] + '"/></svg>';
+      st.appendChild(q); sparks.push(q);
+    }
+
+    gsap.set(cards, {xPercent:-50, yPercent:-50, opacity:0});
+    gsap.set(frames, {xPercent:-50, yPercent:-50, opacity:0});
+    gsap.set(".final", {xPercent:-50, yPercent:-50, y:vh(finalY)});
+    gsap.set(".mandala", {xPercent:-50, yPercent:-50, y:vh(finalY)});
+    gsap.set([".final .l1", ".final h1", ".final .l2"], {opacity:0, y:30});
+    gsap.set(".intro span", {opacity:0, y:30});
+    gsap.set(".intro i", {scaleX:0});
+    gsap.set(".marquee", {yPercent:-50, x:W});
+    gsap.set(petals.concat(balloons, shower), {x:-200, y:-200});
+    sparks.forEach(function (s, k) {
+      var a = k / sparks.length * Math.PI * 2 + R() * .4, rr = 1 + R() * .5;
+      gsap.set(s, {xPercent:-50, yPercent:-50, left:"50%", top:"50%", x:Math.cos(a) * vw(m ? 40 : 30) * rr, y:vh(finalY) + Math.sin(a) * vh(m ? 17 : 24) * rr, scale:0, opacity:0});
+    });
+
+    var tl = gsap.timeline({
+      defaults: {ease: "power2.out"},
+      scrollTrigger: {trigger: "#track", start: "top top", end: "bottom bottom", scrub: 1.2}
+    });
+
+    tl.to(".hint", {opacity:0, duration:.4}, 0);
+    tl.fromTo(".corner svg", {y:-14}, {y:14, ease:"none", duration:T}, 0);
+    tl.fromTo(".corner", {
+      xPercent: function (i, el) { return el.dataset.dx * 45; },
+      yPercent: function (i, el) { return el.dataset.dy * 45; },
+      rotation: function (i, el) { return el.dataset.dx * el.dataset.dy * 14; },
+      opacity: 0, scale: .85
+    }, {xPercent:0, yPercent:0, rotation:0, opacity:1, scale:1, duration:2.2, stagger:.25}, .3);
+
+    petals.forEach(function (el) {
+      var d = 6 + R() * 7, x0 = R() * W;
+      tl.fromTo(el, {x:x0, y:-60, rotation:R() * 360}, {x:x0 + (R() - .5) * vw(30), y:H + 60, rotation:"+=" + (180 + R() * 360), duration:d, ease:"none"}, 1 + R() * (T - 1.5 - d));
+    });
+
+    tl.to(".intro i", {scaleX:1, duration:1}, 3.3)
+      .to(".intro .a", {opacity:1, y:0, duration:1.2}, 2.8)
+      .to(".intro .b", {opacity:1, y:0, duration:1.2}, 3.5)
+      .to(".intro .c", {opacity:1, y:0, duration:1}, 4.5)
+      .to(".intro i,.intro span", {opacity:0, y:-30, duration:.9, stagger:.08}, 5.9);
+
+    cards.forEach(function (c, i) {
+      var dir = i % 2 === 0 ? -1 : 1;
+      tl.fromTo(c, {x: dir * vw(70), y: vh(cardY[i]), opacity: 0},
+                   {x: vw(cardX[i]), y: vh(cardY[i]), opacity: 1, duration: 1.1}, 6.5 + i * 1.4);
+    });
+    tl.to(cards, {opacity:0, scale:.95, y:"-=30", duration:.8, stagger:.08}, 11.8);
+
+    shower.forEach(function (el) {
+      var d = 2.6 + R() * 2.4, x0 = R() * W;
+      tl.fromTo(el, {x:x0, y:-90, rotation:R() * 360}, {x:x0 + (R() - .5) * vw(26), y:H + 90, rotation:"+=" + (200 + R() * 400), duration:d, ease:"none"}, 12.2 + R() * (5.4 - d));
+    });
+
+    tl.fromTo(".marquee", {x:W}, {x:function () { return -document.querySelector(".marquee").scrollWidth; }, duration:6, ease:"none"}, 17.4);
+    balloons.forEach(function (el, k) {
+      var x0 = (k + .5) / balloons.length * W - (m ? 27 : 39);
+      tl.fromTo(el, {x:x0, y:H + 40, rotation:-8}, {x:x0 + (k % 2 ? 24 : -24), y:-vh(35), rotation:8, duration:3.6, ease:"sine.inOut"}, 17.6 + k * .45);
+    });
+
+    frames.forEach(function (f, i) {
+      var d = fr[i], dir = i === 0 ? -1 : i === 1 ? 0 : 1;
+      tl.fromTo(f, {x: dir * vw(60) || 0, y: vh(d.y) + (i === 1 ? vh(40) : 0), rotation: d.r * 3, opacity: 0, scale: .9},
+                   {x: vw(d.x), y: vh(d.y), rotation: d.r, opacity: 1, scale: 1, duration: 1.2}, 22.8 + i * .8);
+    });
+    frames.forEach(function (f, i) {
+      var d = fr[i];
+      tl.to(f, {x: vw(d.fx), y: vh(framesFinalY), scale: d.fs, rotation: d.r * .6, opacity: .95, duration: 1.3, ease: "power2.inOut"}, 25.8);
+    });
+
+    tl.fromTo(".mandala", {opacity:0, scale:.6, rotation:0}, {opacity:.3, scale:1, rotation:60, duration:3, ease:"power1.out"}, 25.6)
+      .to(".mandala", {rotation:120, duration:1.4, ease:"none"}, 28.6)
+      .to(".final .l1", {opacity:1, y:0, duration:.9}, 26.3)
+      .to(".final h1", {opacity:1, y:0, duration:1.2}, 26.6)
+      .to(".final .l2", {opacity:1, y:0, duration:.9}, 27.6);
+    sparks.forEach(function (s) {
+      tl.to(s, {scale:.5 + R() * .9, opacity:1, rotation:90, duration:.8, ease:"back.out(2)"}, 26.7 + R() * .9)
+        .to(s, {y:"-=30", rotation:"+=120", duration:2.2, ease:"none"}, 27.8);
+    });
+    tl.to({}, {duration:.5}, T - .5);
+  }
+});
+</script>
+</body>
+</html>
